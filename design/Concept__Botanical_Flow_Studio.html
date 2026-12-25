@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Botanical Flow Studio — SparkRep</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'flow-bg': '#F1F5F3',
+            'flow-card': '#FFFFFF',
+            'flow-soft': '#E6EFEA',
+            'flow-ink': '#16241E',
+            'flow-muted': '#4B5E55',
+            'flow-pine': '#115E59',
+            'flow-on-pine': '#FFFFFF',
+            'flow-coral': '#B44B32',
+            'flow-on-coral': '#FFFFFF',
+          },
+          fontFamily: {
+            'display': ['"Quicksand"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'pebble': '24px',
+            'pill': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-flow-bg text-flow-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Airy Top Bar -->
+    <header class="max-w-5xl w-full mx-auto px-8 py-6 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-pill bg-flow-pine text-flow-on-pine flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">spa</span>
+        </div>
+        <span class="font-display font-bold text-xl text-flow-ink">SparkRep</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="px-4 py-1.5 rounded-pill bg-flow-card text-flow-muted font-body text-sm shadow-sm">
+          Day 7 &middot; 2 gentle reps today
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-8 py-4 flex flex-col gap-10">
+
+      <!-- Energy Pace Selector + Gentle Hero -->
+      <section class="bg-flow-card rounded-pebble p-10 shadow-sm flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span class="font-mono text-xs uppercase tracking-wider text-flow-pine font-semibold">PICK YOUR PACE</span>
+          <div class="flex items-center gap-2" role="group" aria-label="Energy level">
+            <button type="button" data-pace="low" class="pace-pill px-4 py-1.5 rounded-pill bg-flow-pine text-flow-on-pine font-body text-sm font-medium transition-colors">Low Energy</button>
+            <button type="button" data-pace="restless" class="pace-pill px-4 py-1.5 rounded-pill bg-flow-soft text-flow-muted font-body text-sm font-medium hover:text-flow-ink transition-colors">Restless</button>
+            <button type="button" data-pace="sprint" class="pace-pill px-4 py-1.5 rounded-pill bg-flow-soft text-flow-muted font-body text-sm font-medium hover:text-flow-ink transition-colors">Ready to Sprint</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 flex flex-col gap-3">
+            <h1 id="flow-headline" class="font-display font-bold text-3xl leading-snug text-flow-ink text-balance">
+              Start soft: 90 seconds to gently unstick your next step.
+            </h1>
+            <p id="flow-copy" class="font-body text-base text-flow-muted max-w-prose">
+              Matched to low energy: no rush, no loud timers. Just one tiny physical step to build quiet momentum.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 bg-flow-soft rounded-pebble p-6 flex flex-col items-center gap-3">
+            <span id="flow-timer" class="font-mono font-semibold text-3xl text-flow-pine tabular-nums">01:30</span>
+            <button
+              id="flow-start-btn"
+              type="button"
+              class="w-full py-3 px-6 rounded-pill bg-flow-pine text-flow-on-pine font-body font-semibold text-sm hover:opacity-90 transition-opacity"
+            >
+              Begin Gentle 90s
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Soft Workout Pebbles -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <article class="h-full bg-flow-card rounded-pebble p-7 shadow-sm flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-pill bg-flow-soft text-flow-pine flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">center_focus_strong</span>
+              </span>
+              <span class="font-mono text-xs text-flow-muted tabular-nums">01:30</span>
+            </div>
+            <h2 class="font-display font-bold text-xl text-flow-ink">Visual Anchor</h2>
+            <p class="font-body text-sm text-flow-muted">Settle scattered thoughts with a slow, steady target-tracking sprint.</p>
+          </div>
+          <button type="button" data-flow-pick="Visual Anchor: Track one calm target pair for 90 seconds." class="flow-pick-btn w-full py-2.5 rounded-pill bg-flow-soft text-flow-pine font-body font-semibold text-sm hover:bg-flow-pine hover:text-flow-on-pine transition-colors">
+            Try 90s Flow
+          </button>
+        </article>
+
+        <article class="h-full bg-flow-card rounded-pebble p-7 shadow-sm flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-pill bg-flow-soft text-flow-coral flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">bolt</span>
+              </span>
+              <span class="font-mono text-xs text-flow-muted tabular-nums">01:30</span>
+            </div>
+            <h2 class="font-display font-bold text-xl text-flow-ink">Micro-Step Unstick</h2>
+            <p class="font-body text-sm text-flow-muted">Shrink one frozen task into a gentle 20-second first move.</p>
+          </div>
+          <button type="button" data-flow-pick="Micro-Step Unstick: Take one 20-second first step on an open task." class="flow-pick-btn w-full py-2.5 rounded-pill bg-flow-coral text-flow-on-coral font-body font-semibold text-sm hover:opacity-90 transition-opacity">
+            Unstick Gently
+          </button>
+        </article>
+
+        <article class="h-full bg-flow-card rounded-pebble p-7 shadow-sm flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-pill bg-flow-soft text-flow-pine flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">psychology</span>
+              </span>
+              <span class="font-mono text-xs text-flow-muted tabular-nums">01:30</span>
+            </div>
+            <h2 class="font-display font-bold text-xl text-flow-ink">Memory Sweep</h2>
+            <p class="font-body text-sm text-flow-muted">Clear open mental loops with a calm 4-step sequence recall.</p>
+          </div>
+          <button type="button" data-flow-pick="Memory Sweep: Clear 3 open mental tabs and recall 4 tiles." class="flow-pick-btn w-full py-2.5 rounded-pill bg-flow-soft text-flow-pine font-body font-semibold text-sm hover:bg-flow-pine hover:text-flow-on-pine transition-colors">
+            Try 90s Flow
+          </button>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const paces = {
+        low: {
+          headline: 'Start soft: 90 seconds to gently unstick your next step.',
+          copy: 'Matched to low energy: no rush, no loud timers. Just one tiny physical step to build quiet momentum.'
+        },
+        restless: {
+          headline: 'Channel restless energy into a 90-second visual anchor.',
+          copy: 'Matched to restless energy: give your eyes one steady pattern so scattered attention settles.'
+        },
+        sprint: {
+          headline: 'Lock in fast: 90-second cognitive warm-up before deep work.',
+          copy: 'Matched to sprint energy: clear working memory loops and launch straight into your block.'
+        }
+      };
+
+      const headlineEl = document.getElementById('flow-headline');
+      const copyEl = document.getElementById('flow-copy');
+      const timerEl = document.getElementById('flow-timer');
+      const startBtn = document.getElementById('flow-start-btn');
+
+      let sec = 90;
+      let tid = null;
+
+      function fmt(s) {
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function stop() {
+        if (tid) {
+          clearInterval(tid);
+          tid = null;
+        }
+        startBtn.textContent = 'Begin Gentle 90s';
+      }
+
+      function toggle() {
+        if (tid) {
+          stop();
+          return;
+        }
+        startBtn.textContent = 'Pause 90s';
+        tid = setInterval(function () {
+          sec -= 1;
+          timerEl.textContent = fmt(Math.max(0, sec));
+          if (sec <= 0) {
+            stop();
+            copyEl.textContent = '90 seconds complete — carry this calm momentum forward.';
+          }
+        }, 1000);
+      }
+
+      document.querySelectorAll('.pace-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.pace-pill').forEach(function (b) {
+            b.className = 'pace-pill px-4 py-1.5 rounded-pill bg-flow-soft text-flow-muted font-body text-sm font-medium hover:text-flow-ink transition-colors';
+          });
+          btn.className = 'pace-pill px-4 py-1.5 rounded-pill bg-flow-pine text-flow-on-pine font-body text-sm font-medium transition-colors';
+          const p = paces[btn.getAttribute('data-pace')];
+          if (p) {
+            headlineEl.textContent = p.headline;
+            copyEl.textContent = p.copy;
+          }
+        });
+      });
+
+      document.querySelectorAll('.flow-pick-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stop();
+          sec = 90;
+          timerEl.textContent = '01:30';
+          copyEl.textContent = btn.getAttribute('data-flow-pick');
+          toggle();
+        });
+      });
+
+      startBtn.addEventListener('click', toggle);
+    })();
+  </script>
+</body>
+</html>

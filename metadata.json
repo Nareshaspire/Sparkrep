@@ -1,0 +1,6 @@
+{
+  "name": "SparkRep — Botanical Flow Studio",
+  "description": "A calm 90-second cognitive flow studio designed to gently unstick your next step, anchor focus, and clear open mental loops.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

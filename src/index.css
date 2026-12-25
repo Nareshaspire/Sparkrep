@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-flow-bg: #F1F5F3;
+  --color-flow-card: #FFFFFF;
+  --color-flow-soft: #E6EFEA;
+  --color-flow-soft-hover: #DAE7E0;
+  --color-flow-line: #DCE6E0;
+  --color-flow-ink: #16241E;
+  --color-flow-muted: #4B5E55;
+  --color-flow-pine: #115E59;
+  --color-flow-pine-dark: #0D4B47;
+  --color-flow-on-pine: #FFFFFF;
+  --color-flow-coral: #B44B32;
+  --color-flow-coral-dark: #9A3F29;
+  --color-flow-on-coral: #FFFFFF;
+  --color-flow-coral-soft: #F7EAE6;
+
+  --font-display: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-pebble: 24px;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html {
+    background-color: #F1F5F3;
+    color: #16241E;
+    font-family: var(--font-body);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #115E59;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes gentle-breathe {
+  0%, 100% {
+    transform: scale(0.82);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-ripple {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-soft-fade {
+  animation: soft-fade-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-soft-ripple {
+  animation: soft-ripple 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-in {
+  animation: drawer-in 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-fade,
+  .animate-soft-ripple,
+  .animate-drawer-in {
+    animation: none !important;
+  }
+}
